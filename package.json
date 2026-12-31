@@ -1,0 +1,50 @@
+{
+  "name": "orderlamp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/platform-express": "^12.8.0",
+    "express": "^5.3.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@fontsource-variable/archivo": "^6.0.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "scripts": {
+    "seed:sql": "node scripts/seed-sql.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build:web": "vite build",
+    "build:node": "esbuild pos=api/src/main.node.ts assistant=assistant/src/main.node.ts --bundle --platform=node --format=esm --packages=external --outdir=dist/node --out-extension:.js=.mjs",
+    "migrate:local": "wrangler d1 migrations apply orderlamp --local -c api/wrangler.jsonc --persist-to .wrangler/state",
+    "dev": "npm run build:web && npm run migrate:local && wrangler dev -c api/wrangler.jsonc -c assistant/wrangler.local.jsonc -c housekeeping/wrangler.jsonc --persist-to .wrangler/state --port 8787",
+    "dev:web": "vite",
+    "eval": "node evals/run.mjs",
+    "build": "npm run build:web && npm run build:node",
+    "check:workers": "npm run build:cloudflare && wrangler deploy --dry-run -c assistant/wrangler.jsonc && wrangler deploy --dry-run -c housekeeping/wrangler.jsonc",
+    "build:worker": "wrangler deploy --dry-run --outdir ../dist/worker -c api/wrangler.jsonc && node scripts/pages-worker.mjs",
+    "build:cloudflare": "npm run build:web && npm run build:worker"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "description": "Demo of a point of sale for restaurants, with fictional data"
+}

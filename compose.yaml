@@ -1,0 +1,21 @@
+# The whole system on one machine, with no account anywhere: docker compose up --build, then http://localhost:3000
+services:
+  pos:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:-local-demo-only}
+      DATABASE_FILE: /data/orderlamp.sqlite
+      ASSISTANT_URL: http://assistant:3001
+    volumes: ["data:/data"]
+    depends_on:
+      assistant: { condition: service_healthy }
+  assistant:
+    build: .
+    command: ["node", "dist/node/assistant.mjs"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 5s
+      retries: 5
+volumes:
+  data:
