@@ -1,0 +1,8 @@
+// Local copy with no AI binding, so nobody needs a Cloudflare account to try the project. It answers with the closest section.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "orderlamp-assistant",
+  "main": "src/main.worker.ts",
+  "compatibility_date": "2026-12-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.md"] }]
+}

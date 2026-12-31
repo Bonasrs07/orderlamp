@@ -1,0 +1,14 @@
+// The assistant: no public address, reached only by the system through a service binding.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "orderlamp-assistant",
+  "main": "src/main.worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "vars": { "LIVE_ANSWERS_PER_DAY": 150 },
+  "d1_databases": [{ "binding": "DB", "database_name": "orderlamp-assistant", "database_id": "set-on-first-deploy", "migrations_dir": "../database/assistant" }],
+  "rules": [{ "type": "Text", "globs": ["**/*.md"] }],
+  "observability": { "enabled": true }
+}
