@@ -1,0 +1,24 @@
+// The API and the screens as one Worker: this is what `npm run dev` runs.
+// Online the same bundle runs inside Cloudflare Pages, for its shorter address. See web/wrangler.jsonc.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "orderlamp",
+  "main": "src/main.worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "minify": true,
+  "assets": { "directory": "../dist/web", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "orderlamp", "database_id": "set-on-first-deploy", "migrations_dir": "../database/pos" }],
+  "services": [
+    { "binding": "ASSISTANT", "service": "orderlamp-assistant" },
+    { "binding": "HOUSEKEEPING", "service": "orderlamp-housekeeping" }
+  ],
+  // NestJS looks for these optional packages. They are not used here.
+  "alias": {
+    "@nestjs/microservices": "./src/empty.js",
+    "@nestjs/microservices/microservices-module.js": "./src/empty.js",
+    "@nestjs/websockets/socket-module.js": "./src/empty.js",
+    "class-validator": "./src/empty.js",
+    "class-transformer": "./src/empty.js"
+  }
+}
