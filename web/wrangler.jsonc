@@ -1,0 +1,14 @@
+// The public address. Cloudflare Pages serves the screens and runs the API for /api.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "orderlamp",
+  "pages_build_output_dir": "../dist/web",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "no_bundle": true, // api/wrangler.jsonc already did it
+  "d1_databases": [{ "binding": "DB", "database_name": "orderlamp", "database_id": "set-on-first-deploy" }],
+  "services": [
+    { "binding": "ASSISTANT", "service": "orderlamp-assistant" },
+    { "binding": "HOUSEKEEPING", "service": "orderlamp-housekeeping" }
+  ]
+}
