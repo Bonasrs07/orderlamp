@@ -1,0 +1,13 @@
+// Keeps the public demo inside the free quota. No public address. Pages has no rate limit and no timer of its own.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "orderlamp-housekeeping",
+  "main": "src/main.worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "orderlamp", "database_id": "set-on-first-deploy" }],
+  "ratelimits": [{ "name": "WRITES", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } }],
+  "triggers": { "crons": ["20 7 * * *"] },
+  "observability": { "enabled": true }
+}
