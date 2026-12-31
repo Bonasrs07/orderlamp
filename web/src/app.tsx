@@ -104,6 +104,7 @@ export function App() {
               </div>
             ))}
           </nav>
+          <a className="code" href="https://github.com/Bonasrs07/orderlamp">Read the code</a>
         </div>
       </header>
       <main className="page" key={role}>
