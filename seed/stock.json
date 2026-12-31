@@ -1,0 +1,43 @@
+{
+  "notice": "Fictional ingredients, prices and recipes. Quantities in g, ml or units. cost_cents is the price of 1 kg, 1 litre or 1 unit.",
+  "items": [
+    { "id": "corn", "name": "Corn cobs", "unit": "un", "opening": 46, "minimum": 20, "cost_cents": 220 },
+    { "id": "butter", "name": "Butter", "unit": "g", "opening": 1850, "minimum": 1000, "cost_cents": 5200 },
+    { "id": "limes", "name": "Limes", "unit": "un", "opening": 74, "minimum": 30, "cost_cents": 60 },
+    { "id": "pumpkin", "name": "Pumpkin", "unit": "g", "opening": 5200, "minimum": 2000, "cost_cents": 700 },
+    { "id": "eggs", "name": "Eggs", "unit": "un", "opening": 58, "minimum": 30, "cost_cents": 90 },
+    { "id": "tomatoes", "name": "Tomatoes", "unit": "g", "opening": 2100, "minimum": 2500, "cost_cents": 1100 },
+    { "id": "patties", "name": "Beef patties, 180 g", "unit": "un", "opening": 9, "minimum": 12, "cost_cents": 1150 },
+    { "id": "buns", "name": "Brioche buns", "unit": "un", "opening": 26, "minimum": 12, "cost_cents": 320 },
+    { "id": "cheese", "name": "Aged cheese", "unit": "g", "opening": 940, "minimum": 400, "cost_cents": 7800 },
+    { "id": "fish", "name": "River fish fillets", "unit": "un", "opening": 14, "minimum": 8, "cost_cents": 1980 },
+    { "id": "potatoes", "name": "Potatoes", "unit": "g", "opening": 7400, "minimum": 3000, "cost_cents": 650 },
+    { "id": "rice", "name": "Rice", "unit": "g", "opening": 6200, "minimum": 2000, "cost_cents": 780 },
+    { "id": "mushrooms", "name": "Mushrooms", "unit": "g", "opening": 0, "minimum": 800, "cost_cents": 6400 },
+    { "id": "short-rib", "name": "Short rib", "unit": "g", "opening": 6800, "minimum": 3000, "cost_cents": 6900 },
+    { "id": "cassava", "name": "Cassava", "unit": "g", "opening": 4100, "minimum": 1500, "cost_cents": 620 },
+    { "id": "pasta", "name": "Pasta", "unit": "g", "opening": 3300, "minimum": 1000, "cost_cents": 980 },
+    { "id": "tart-bases", "name": "Tart bases", "unit": "un", "opening": 17, "minimum": 8, "cost_cents": 380 },
+    { "id": "coconut-ice", "name": "Coconut ice cream", "unit": "ml", "opening": 3600, "minimum": 1500, "cost_cents": 3400 },
+    { "id": "sparkling", "name": "Sparkling water", "unit": "ml", "opening": 9000, "minimum": 4000, "cost_cents": 350 },
+    { "id": "lager", "name": "Lager, keg", "unit": "ml", "opening": 21000, "minimum": 10000, "cost_cents": 1500 },
+    { "id": "water", "name": "Still water, 500 ml", "unit": "un", "opening": 38, "minimum": 24, "cost_cents": 180 },
+    { "id": "coffee", "name": "Coffee beans", "unit": "g", "opening": 1700, "minimum": 500, "cost_cents": 8900 }
+  ],
+  "recipes": {
+    "Charred corn ribs": { "corn": 2, "butter": 30, "limes": 1 },
+    "Pumpkin croquettes": { "pumpkin": 220, "eggs": 1, "butter": 15 },
+    "Tomato and lime salad": { "tomatoes": 260, "limes": 1 },
+    "Lantern burger": { "patties": 1, "buns": 1, "cheese": 40 },
+    "Grilled river fish": { "fish": 1, "potatoes": 250, "butter": 25, "limes": 1 },
+    "Mushroom rice": { "rice": 120, "mushrooms": 160 },
+    "Short rib stew": { "short-rib": 380, "cassava": 200 },
+    "Kids pasta": { "pasta": 110, "butter": 15 },
+    "Lime tart": { "tart-bases": 1, "limes": 2, "eggs": 1 },
+    "Coconut ice cream": { "coconut-ice": 160 },
+    "Lime soda": { "limes": 2, "sparkling": 300 },
+    "Draft lager 300 ml": { "lager": 300 },
+    "Still water": { "water": 1 },
+    "Espresso": { "coffee": 9 }
+  }
+}

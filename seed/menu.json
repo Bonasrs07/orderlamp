@@ -1,0 +1,30 @@
+{
+  "notice": "Fictional restaurant and menu, made up for a demo.",
+  "restaurant": "Lantern & Lime",
+  "currency": "BRL",
+  "tables": [2, 2, 2, 4, 4, 4, 4, 6, 6, 8],
+  "categories": [
+    { "name": "Starters", "products": [
+      { "name": "Charred corn ribs", "price_cents": 2900, "allergens": ["milk"], "description": "Lime butter and smoked salt" },
+      { "name": "Pumpkin croquettes", "price_cents": 3200, "allergens": ["gluten", "egg"], "description": "Six pieces, green chilli mayo" },
+      { "name": "Tomato and lime salad", "price_cents": 2700, "allergens": [], "description": "Vegan, with toasted seeds" }
+    ] },
+    { "name": "Mains", "products": [
+      { "name": "Lantern burger", "price_cents": 4600, "allergens": ["gluten", "milk", "egg"], "description": "180 g beef patty, aged cheese, brioche" },
+      { "name": "Grilled river fish", "price_cents": 6200, "allergens": ["fish", "milk"], "description": "Lime butter and roasted potatoes" },
+      { "name": "Mushroom rice", "price_cents": 4900, "allergens": [], "description": "Vegan, with charred leeks" },
+      { "name": "Short rib stew", "price_cents": 6800, "allergens": ["celery"], "description": "Slow cooked, with cassava mash" },
+      { "name": "Kids pasta", "price_cents": 2800, "allergens": ["gluten", "milk"], "description": "Butter or tomato sauce" }
+    ] },
+    { "name": "Desserts", "products": [
+      { "name": "Lime tart", "price_cents": 2600, "allergens": ["gluten", "milk", "egg"], "description": "Burnt meringue" },
+      { "name": "Coconut ice cream", "price_cents": 2100, "allergens": [], "description": "Vegan, two scoops" }
+    ] },
+    { "name": "Drinks", "needs_kitchen": false, "products": [
+      { "name": "Lime soda", "price_cents": 1400, "allergens": [], "description": "Made in house" },
+      { "name": "Draft lager 300 ml", "price_cents": 1500, "allergens": ["gluten"], "description": "" },
+      { "name": "Still water", "price_cents": 700, "allergens": [], "description": "500 ml" },
+      { "name": "Espresso", "price_cents": 800, "allergens": [], "description": "" }
+    ] }
+  ]
+}
